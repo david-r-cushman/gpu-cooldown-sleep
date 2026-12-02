@@ -1,5 +1,5 @@
 {
-    "name": "PowerShell 7.4 Template",
+    "name": "PowerShell 7.6 Development",
     "build": {
         "dockerfile": "Dockerfile"
     },

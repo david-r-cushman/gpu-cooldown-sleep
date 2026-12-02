@@ -144,7 +144,9 @@ if ($policy.runtime.PSObject.Properties.Name -contains 'dockerImage') {
     Test-PolicyRegexValue -RelativePath '.devcontainer/Dockerfile' -Pattern '^FROM\s+(?<Value>\S+)\s*$' -ExpectedValue $policy.runtime.dockerImage -Description 'Dev container base image'
 }
 
+Test-PolicyRegexValue -RelativePath 'GpuCooldownSleep/GpuCooldownSleep.psd1' -Pattern "^\s*PowerShellVersion\s*=\s*'(?<Value>[^']+)'\s*$" -ExpectedValue $policy.runtime.powershellVersion -Description 'Module manifest PowerShell version'
 Test-PolicyRegexValue -RelativePath '.github/workflows/ci.yml' -Pattern '^\s*runs-on:\s+(?<Value>\S+)\s*$' -ExpectedValue $policy.githubActions.runnerImage -Description 'CI workflow runner image'
+Test-PolicyText -RelativePath '.github/workflows/ci.yml' -ExpectedText ('Expected PowerShell {0}' -f $policy.runtime.powershellVersionLabel) -Description 'CI workflow PowerShell version assertion'
 Test-PolicyRegexValue -RelativePath '.github/workflows/ci.yml' -Pattern '^\s*Install-Module\s+-Name\s+Pester\s+.*?-RequiredVersion\s+(?<Value>\S+)\s+.*$' -ExpectedValue $policy.tooling.pesterVersion -Description 'CI workflow Pester version'
 Test-PolicyRegexValue -RelativePath '.github/workflows/ci.yml' -Pattern '^\s*Install-Module\s+-Name\s+PSScriptAnalyzer\s+.*?-RequiredVersion\s+(?<Value>\S+)\s+.*$' -ExpectedValue $policy.tooling.psScriptAnalyzerVersion -Description 'CI workflow PSScriptAnalyzer version'
 Test-PolicyRegexValue -RelativePath '.github/workflows/ci.yml' -Pattern '^\s*uses:\s+actions/checkout@(?<Value>\S+)\s*$' -ExpectedValue 'v7' -Description 'CI workflow checkout action version'

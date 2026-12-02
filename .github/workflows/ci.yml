@@ -21,6 +21,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Verify PowerShell runtime
+        shell: pwsh
+        run: |
+          if ($PSVersionTable.PSVersion.Major -ne 7 -or $PSVersionTable.PSVersion.Minor -ne 6) {
+            throw "Expected PowerShell 7.6.x; detected $($PSVersionTable.PSVersion)."
+          }
+
       - name: Install PowerShell modules
         shell: pwsh
         run: |

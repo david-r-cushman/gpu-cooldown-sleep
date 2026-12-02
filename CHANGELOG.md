@@ -6,14 +6,15 @@ This project uses Semantic Versioning for the project itself. The project versio
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-02
+
 ### Changed
+
+- Migrated the supported PowerShell baseline to 7.6 LTS and the Dev Container
+  to the digest-pinned .NET 10 Ubuntu 24.04 SDK image.
 
 - Synced the downstream guidance baseline to template 0.15.0 and aligned the repo's Windows CI contract around tracked ci.yml, actions/checkout@v7, and Pester 6.0.0.
 - Realigned the root README to the standardized downstream skeleton and folded existing project context into the shared structure.
-
-### Added
-
-### Changed
 
 - Hardened the Pester GitHub Actions workflow to re-register `PSGallery` when missing before installing pinned `Pester 5.7.1`.
 

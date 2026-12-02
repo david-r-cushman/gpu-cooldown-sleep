@@ -1,7 +1,7 @@
 # {{REPOSITORY_NAME}}
 
 <!-- BEGIN generated:readme-powershell-badge -->
-![PowerShell 7.4](https://img.shields.io/badge/PowerShell-7.4-blue)
+![PowerShell 7.6](https://img.shields.io/badge/PowerShell-7.6-blue)
 <!-- END generated:readme-powershell-badge -->
 {{TEMPLATE_VERSION_BADGE}}
 
@@ -15,7 +15,7 @@ Quick navigation:
 - [Repository Structure](#repository-structure)
 
 <!-- BEGIN generated:readme-runtime-focus -->
-- PowerShell 7.4 development on Windows
+- PowerShell 7.6 development on Windows
 <!-- END generated:readme-runtime-focus -->
 
 ## Portfolio Context
@@ -25,7 +25,7 @@ This repository is part of a PowerShell portfolio built from `pwsh-dev-template`
 ## Engineering Principles in Practice
 
 <!-- BEGIN generated:readme-runtime-philosophy -->
-- **Deterministic Development Runtime:** PowerShell 7.4 is the maintained baseline, and real module execution stays on a Windows host because the workload is Windows-specific
+- **Deterministic Development Runtime:** PowerShell 7.6 is the maintained baseline, and real module execution stays on a Windows host because the workload is Windows-specific
 <!-- END generated:readme-runtime-philosophy -->
 - **Deterministic Workflows:** Prefer repeatable scripts, explicit validation, and reviewable changes over one-off manual steps
 - **Small Safe Changes:** Solve the requested problem with the smallest reasonable change before introducing more structure
@@ -45,7 +45,7 @@ For the deeper operating model behind that approach, see [`docs/powershell-ai-op
 ## Runtime And Environment
 
 <!-- BEGIN generated:readme-runtime-stack -->
-- **Runtime:** PowerShell 7.4.x on Windows for module development and execution
+- **Runtime:** PowerShell 7.6.x on Windows for module development and execution
 <!-- END generated:readme-runtime-stack -->
 - **Development Modes:** Local VS Code, Docker Dev Containers, and GitHub Codespaces
 - **Isolation Strategy:** Use the container to reduce host tooling and credential exposure during development work
@@ -90,7 +90,7 @@ Use `.codex/skills/downstream-guidance-sync/SKILL.md` with `scripts/Invoke-Templ
 
 ## Prerequisites And Setup
 
-- Install PowerShell 7.4 or use the repository Dev Container / Codespace baseline.
+- Install PowerShell 7.6 LTS or use the repository Dev Container / Codespace baseline.
 - Install pinned modules for local validation when they are not already available.
 - Review `docs/agent-workflows.md` for repo-local workflow entrypoints before asking an agent to make changes.
 

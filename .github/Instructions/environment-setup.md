@@ -1,4 +1,4 @@
-# Environment Setup: PowerShell 7.4 Template
+# Environment Setup: PowerShell 7.6 Development
 
 ## Overview
 
@@ -14,7 +14,7 @@ The goal of the environment is to improve consistency, reduce unnecessary host-t
 
 ## Technical Stack
 
-- **Runtime:** PowerShell 7.4.x (LTS) on Ubuntu 22.04
+- **Runtime:** PowerShell 7.6.x (LTS) on Windows for module execution and Ubuntu 24.04 in the Dev Container
 - **Local Container Runtime:** Docker Desktop via WSL 2 backend
 - **Editor Support:** VS Code settings, launch configuration, and extension recommendations
 - **Tooling:** Azure CLI, Pester, PSScriptAnalyzer, and PSReadLine
@@ -54,7 +54,7 @@ If you are using GitHub Codespaces instead, create a Codespace from a repository
 
 ## PowerShell Profile Behavior
 
-The container environment includes a global PowerShell profile located at `/opt/microsoft/powershell/7/Microsoft.PowerShell_profile.ps1`.
+The container environment uses the platform-resolved all-users PowerShell profile at `$PROFILE.AllUsersAllHosts`.
 
 That profile:
 
@@ -65,7 +65,7 @@ That profile:
 
 ## Design Principles
 
-- **Controlled Base Runtime:** The container starts from a pinned PowerShell 7.4 on Ubuntu 22.04 base image
+- **Controlled Base Runtime:** The container starts from a digest-pinned .NET 10 SDK image that provides PowerShell 7.6 on Ubuntu 24.04
 - **Consistent Tooling Baseline:** Core tools are installed automatically so new repositories begin from a predictable starting point, even though not every tool is version-pinned
 - **Cross-Platform Formatting:** LF line endings and editor settings are used to reduce host and container formatting drift
 - **Credential Boundary Awareness:** Development containers are intended to avoid pulling host-resident GitHub Copilot authentication state into the container environment

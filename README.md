@@ -1,7 +1,7 @@
 # GPU Cooldown Sleep
 
 <!-- BEGIN generated:readme-powershell-badge -->
-![PowerShell 7.4](https://img.shields.io/badge/PowerShell-7.4-blue)
+![PowerShell 7.6](https://img.shields.io/badge/PowerShell-7.6-blue)
 <!-- END generated:readme-powershell-badge -->
 ![Template Version](https://img.shields.io/badge/template-0.15.0-blue)
 
@@ -27,7 +27,7 @@ A reviewer should pay attention first to the end-to-end cooldown workflow, the s
 ## Engineering Principles in Practice
 
 <!-- BEGIN generated:readme-runtime-philosophy -->
-- **Deterministic Development Runtime:** PowerShell 7.4 is the maintained baseline, and real module execution stays on a Windows host because the workload is Windows-specific
+- **Deterministic Development Runtime:** PowerShell 7.6 is the maintained baseline, and real module execution stays on a Windows host because the workload is Windows-specific
 <!-- END generated:readme-runtime-philosophy -->
 - **Safe Power-State Control:** System sleep orchestration should be explicit, observable, and guarded by clear result contracts
 - **Provider-Aware Design:** Device discovery, telemetry, and cooldown logic should stay structured so the NVIDIA-first implementation can expand without collapsing into vendor-specific sprawl
@@ -49,7 +49,7 @@ For the deeper operating model behind that approach, see [`docs/powershell-ai-op
 ## Runtime And Environment
 
 <!-- BEGIN generated:readme-runtime-stack -->
-- **Runtime:** PowerShell 7.4.x on Windows for module development and execution
+- **Runtime:** PowerShell 7.6.x on Windows for module development and execution
 <!-- END generated:readme-runtime-stack -->
 - **Host Requirement:** Windows is required because the module ultimately coordinates system sleep on a Windows system
 - **Current Provider Baseline:** The implemented provider path is NVIDIA-first and expects `nvidia-smi` to be available
@@ -102,7 +102,7 @@ Use `.codex/skills/downstream-guidance-sync/SKILL.md` with `scripts/Invoke-Templ
 
 ## Prerequisites And Setup
 
-- Install PowerShell 7.4 or use the repository Dev Container / Codespace baseline.
+- Install PowerShell 7.6 LTS or use the repository Dev Container / Codespace baseline.
 - Ensure an NVIDIA GPU is present and `nvidia-smi` is available for the current provider implementation.
 - Import the module from the repository root during development with `Import-Module .\GpuCooldownSleep -Force`.
 - For normal imports, copy `./GpuCooldownSleep/` into a path on `$env:PSModulePath`, then run `Import-Module GpuCooldownSleep -Force`.

@@ -1,9 +1,10 @@
 {
   "runtime": {
-    "powershellVersion": "7.4",
-    "powershellVersionLabel": "7.4.x",
-    "developmentHost": "PowerShell 7.4.x on Windows for module development and execution",
-    "buildPlatform": "Windows host"
+    "powershellVersion": "7.6",
+    "powershellVersionLabel": "7.6.x",
+    "developmentHost": "PowerShell 7.6.x on Windows for module development and execution",
+    "buildPlatform": "Windows host",
+    "dockerImage": "mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d"
   },
   "githubActions": {
     "runnerImage": "windows-latest"

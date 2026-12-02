@@ -6,7 +6,7 @@
     CompanyName       = 'Personal'
     Copyright         = '(c) 2026 David R. Cushman. All rights reserved.'
     Description       = 'PowerShell module for monitoring GPU temperature and coordinating cooldown-driven sleep workflows.'
-    PowerShellVersion = '7.4'
+    PowerShellVersion = '7.6'
     FunctionsToExport = @(
         'Get-GpuCooldownDevice'
         'Get-GpuCooldownTemperature'
